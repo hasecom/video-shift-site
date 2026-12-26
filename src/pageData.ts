@@ -1,6 +1,7 @@
 import { createContext } from 'react';
 import type { Lang } from './site';
 import type { HelpCategory } from './features/help/types';
+import type { FixedPage } from './features/legal/api';
 
 /**
  * ビルド時に haseth-api から読み、HTML に入れておく記事。ない(開発サーバなど)ときはブラウザで読む。
@@ -8,6 +9,8 @@ import type { HelpCategory } from './features/help/types';
  */
 export type PageData = {
 	help?: HelpCategory[];
+	/** プライバシーポリシー・利用規約。ビルド時に CMS から読めたときだけ入る(無ければ docs/ の本文を出す) */
+	fixed?: FixedPage;
 	/** 記事のページで、同じ記事がある言語 */
 	langs?: Lang[];
 };

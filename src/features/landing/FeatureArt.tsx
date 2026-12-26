@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react';
 import { useDict } from '@/i18n';
 import type { ArtName } from '@/i18n/types';
+import { asset } from '@/site';
 
 /** 進み具合の棒。先端だけオレンジ(変換前)が残り、進んだところが青緑(変換後)になる。アプリの ShiftBar と同じ */
 const Bar = ({ value }: { value: number }) => <span className="art-bar" style={{ '--v': value } as CSSProperties} />;
@@ -37,7 +38,7 @@ const Background = () => {
 		<div className="art-lock">
 			<div className="art-clock">{t.lockTime}</div>
 			<div className="art-live">
-				<img src="/assets/icon-64.png" alt="" width="36" height="36" />
+				<img src={asset('icon-64.png')} alt="" width="36" height="36" />
 				<div><b>{t.converting}</b><small>{t.progress}</small><Bar value={0.62} /></div>
 			</div>
 			<p>{t.continues}</p>
@@ -67,7 +68,7 @@ const Device = () => {
 	const t = useDict().features.art;
 	return (
 		<div className="art-device">
-			<div className="art-phone"><img src="/assets/icon-180.png" alt="" width="72" height="72" /><span>{t.onDevice}</span></div>
+			<div className="art-phone"><img src={asset('icon-180.png')} alt="" width="72" height="72" /><span>{t.onDevice}</span></div>
 			<dl>
 				<div><dt>{t.sent}</dt><dd>{t.sentValue}</dd></div>
 				<div><dt>{t.account}</dt><dd>{t.accountValue}</dd></div>

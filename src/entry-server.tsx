@@ -6,13 +6,14 @@ import { bodyClass, headTags } from './head';
 import { fetchHelp } from './features/help/api';
 import type { HelpCategory } from './features/help/types';
 import { bundledHelp } from './features/help/bundled';
+import { fetchFixedPage, type FixedPage } from './features/legal/api';
 import { pageDataTag, type PageData } from './pageData';
 import { API_URL, type Lang } from './site';
 
 export { notFoundHead } from './head';
 export { sitemapXml } from './sitemap';
 
-type Content = Map<Lang, { help: HelpCategory[] }>;
+type Content = Map<Lang, { help: HelpCategory[]; privacy: FixedPage | null; terms: FixedPage | null }>;
 
 /**
  * 全言語の記事を haseth-api から読む。API には回数の上限があるので、ページごとではなくここで一度だけ読む。
@@ -21,8 +22,13 @@ type Content = Map<Lang, { help: HelpCategory[] }>;
 export const loadContent = async (apiBase = API_URL): Promise<Content> => {
 	const langs = [...new Set(routes.map((r) => r.lang))];
 	return new Map(await Promise.all(langs.map(async (lang) => {
-		const help = await fetchHelp(lang, apiBase);
-		return [lang, { help: help.length > 0 ? help : bundledHelp(lang) }] as const;
+		// プライバシーポリシーと利用規約は、CMS に無い・公開していない(404)ときは null(ページは docs/ の本文を出す)
+		const [help, privacy, terms] = await Promise.all([
+			fetchHelp(lang, apiBase),
+			fetchFixedPage('privacy', lang, apiBase).catch(() => null),
+			fetchFixedPage('terms', lang, apiBase).catch(() => null),
+		]);
+		return [lang, { help: help.length > 0 ? help : bundledHelp(lang), privacy, terms }] as const;
 	})));
 };
 
@@ -35,7 +41,7 @@ const hasArticle = (help: HelpCategory[], { category, slug }: NonNullable<Route[
 
 /** ページの HTML に入れる記事。使わない本文は空にして、どのページも軽くする */
 const pageData = (route: Route, content: Content): PageData => {
-	const { help } = content.get(route.lang)!;
+	const { help, privacy, terms } = content.get(route.lang)!;
 	const { article } = route;
 	if (article) {
 		return {
@@ -46,6 +52,8 @@ const pageData = (route: Route, content: Content): PageData => {
 	}
 	switch (route.page) {
 		case 'help': return { help: help.map((c) => ({ ...c, articles: c.articles.map((a) => ({ ...a, body: '' })) })) };
+		case 'privacy': return privacy ? { fixed: privacy } : {};
+		case 'terms': return terms ? { fixed: terms } : {};
 		default: return {};
 	}
 };

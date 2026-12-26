@@ -1,5 +1,5 @@
 import { useDict, useLang } from '@/i18n';
-import { STORE_SHOT_COUNT } from '@/site';
+import { STORE_SHOT_COUNT, asset } from '@/site';
 import { SectionHead } from './SectionHead';
 
 /**
@@ -18,7 +18,7 @@ export const Gallery = () => {
 				{shots.map((n) => (
 					<li key={n}>
 						<figure>
-							<img src={`/assets/store/${lang}/${String(n).padStart(2, '0')}.webp`} alt="" width="360" height="780" loading="lazy" />
+							<img src={asset(`store/${lang}/${String(n).padStart(2, '0')}.webp`)} alt="" width="360" height="780" loading="lazy" />
 							{t.captions[n - 1] && <figcaption>{t.captions[n - 1]}</figcaption>}
 						</figure>
 					</li>

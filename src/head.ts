@@ -2,13 +2,13 @@ import { dicts } from './i18n';
 import { plainText } from './features/help/markdown';
 import type { PageData } from './pageData';
 import { routes, type Route } from './routes';
-import { paths, SITE_URL } from './site';
+import { routePaths, SITE_URL } from './site';
 
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
 /** 同じページの、言語ごとの URL。ヘルプの記事は、その記事がある言語だけ */
 const alternates = ({ page, article }: Route, data: PageData) => (article
-	? (data.langs ?? []).map((lang) => ({ lang, path: paths.article(lang, article.category, article.slug) }))
+	? (data.langs ?? []).map((lang) => ({ lang, path: routePaths.article(lang, article.category, article.slug) }))
 	: routes.filter((r) => r.page === page));
 
 const DESCRIPTION_MAX = 120;
@@ -51,7 +51,7 @@ export const headTags = (route: Route, data: PageData = {}) => {
 		`<meta property="og:image" content="${SITE_URL}/assets/og.png">`,
 		'<meta name="twitter:card" content="summary_large_image">',
 		'<meta name="theme-color" content="#f6f1e7">',
-		...(route.page === 'help' ? ['<link rel="preconnect" href="https://api.hasethblog.com" crossorigin>'] : []),
+		...(route.page !== 'home' ? ['<link rel="preconnect" href="https://api.hasethblog.com" crossorigin>'] : []),
 	];
 	return tags.join('\n');
 };

@@ -12,6 +12,11 @@ describe('findRoute', () => {
 		expect(findRoute('/help/index.html')).toMatchObject({ lang: 'ja', page: 'help' });
 		expect(findRoute('/nothing/')).toMatchObject({ lang: 'ja', page: 'home' });
 	});
+	it('先頭のサブパスは外して比べる', () => {
+		expect(findRoute('/video-shift-site/')).toMatchObject({ lang: 'ja', page: 'home' });
+		expect(findRoute('/video-shift-site/en/terms/')).toMatchObject({ lang: 'en', page: 'terms' });
+		expect(findRoute('/video-shift-site/help/files/zip/')).toMatchObject({ path: '/help/files/zip/', article: { category: 'files', slug: 'zip' } });
+	});
 	it('ヘルプの下は記事のページ。形が合わなければヘルプの一覧', () => {
 		expect(findRoute('/en/help/files/zip')).toEqual({ path: '/en/help/files/zip/', lang: 'en', page: 'help', article: { category: 'files', slug: 'zip' } });
 		expect(findRoute('/en/help/files/')).toEqual({ path: '/en/help/', lang: 'en', page: 'help' });
@@ -22,7 +27,7 @@ describe('headTags', () => {
 	it.each(routes)('$path にタイトル・正規 URL・言語の別版が入る', (route) => {
 		const head = headTags(route);
 		expect(head).toContain(`<title>${dicts[route.lang].meta[route.page].title}</title>`);
-		expect(head).toContain(`<link rel="canonical" href="https://videoshift.hasethblog.com${route.path}">`);
+		expect(head).toContain(`<link rel="canonical" href="https://hasecom.github.io/video-shift-site${route.path}">`);
 		expect(head.match(/hreflang="(ja|en)"/g)).toHaveLength(2);
 	});
 });
@@ -38,7 +43,7 @@ describe('ヘルプの記事のページ', () => {
 		const head = headTags(route, { help, langs: ['ja'] });
 		expect(head).toContain('<title>ZIP &lt;まとめる&gt; — Video Shift ヘルプ</title>');
 		expect(head).toContain('<meta name="description" content="太字の本文です。');
-		expect(head).toContain('<link rel="canonical" href="https://videoshift.hasethblog.com/help/files/zip/">');
+		expect(head).toContain('<link rel="canonical" href="https://hasecom.github.io/video-shift-site/help/files/zip/">');
 		expect(head.match(/hreflang=/g)).toHaveLength(1);
 	});
 });

@@ -56,6 +56,6 @@ These Terms are governed by the laws of Japan.
 
 ## Contact
 
-For questions about these Terms, please use the [contact form](https://it.hasethblog.com/en/contact?topic=videoshift). For how information is handled, see the [Privacy Policy](/en/privacy/).
+For questions about these Terms, please use the [contact form](https://it.hasethblog.com/en/contact?topic=videoshift). For how information is handled, see the [Privacy Policy](https://hasecom.github.io/video-shift-site/en/privacy/).
 
 Effective date: December 26, 2026

@@ -1,5 +1,5 @@
 import { useDict, useLang } from '@/i18n';
-import { appStoreUrl } from '@/site';
+import { appStoreUrl, asset } from '@/site';
 
 /**
  * App Store のバッジ。Apple の配布物(public/assets/app-store-*.svg)をそのまま使い、手を加えない。
@@ -12,7 +12,7 @@ export const StoreBadge = ({ className = 'store' }: { className?: string }) => {
 	if (url === null) return <span className={`${className} soon`}>{t.common.comingSoon}</span>;
 	return (
 		<a className={className} href={url}>
-			<img src={`/assets/app-store-${lang}.svg`} alt={t.common.storeBadgeAlt} width="150" height="50" />
+			<img src={asset(`app-store-${lang}.svg`)} alt={t.common.storeBadgeAlt} width="150" height="50" />
 		</a>
 	);
 };

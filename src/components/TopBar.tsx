@@ -1,5 +1,5 @@
 import { dicts, useDict, useLang } from '@/i18n';
-import { APP_NAME, LANGS, paths, type Lang } from '@/site';
+import { APP_NAME, LANGS, asset, paths, type Lang } from '@/site';
 import type { PageKind } from '@/routes';
 
 
@@ -20,7 +20,7 @@ export const TopBar = ({ page, langPath = paths[page] }: Props) => {
 	const t = useDict();
 	return (
 		<>
-			<a className="brand" href={paths.home(lang)}><img src="/assets/icon-64.png" alt="" width="32" height="32" />{APP_NAME}</a>
+			<a className="brand" href={paths.home(lang)}><img src={asset('icon-64.png')} alt="" width="32" height="32" />{APP_NAME}</a>
 			<div className="bar-end">
 				<a className="bar-link" href={paths.help(lang)} aria-current={page === 'help' ? 'page' : undefined}>{t.common.help}</a>
 				<nav className="lang" aria-label="Language">

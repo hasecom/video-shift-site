@@ -4,7 +4,18 @@ export type Lang = 'ja' | 'en';
 export const LANGS: Lang[] = ['ja', 'en'];
 
 export const APP_NAME = 'Video Shift';
-export const SITE_URL = 'https://videoshift.hasethblog.com';
+
+/**
+ * サイトを置く場所(サブパス)。前後に / が付く('/video-shift-site/'。独自ドメインなら '/')。
+ * 値は vite.config.ts の base だけで持ち、ここでは受け取るだけ
+ */
+export const BASE = import.meta.env.BASE_URL;
+
+/** サイトのトップの URL(末尾の / なし)。canonical・OGP・sitemap に使う */
+export const SITE_URL = 'https://hasecom.github.io' + BASE.replace(/\/$/, '');
+
+/** public/ に置いたもの(アイコン・バッジなど)の URL。サブパスを付けるので、部品に '/assets/…' と直接書かない */
+export const asset = (path: string) => `${BASE}assets/${path}`;
 
 /** haseth-api(CMS)でこのアプリを指す名前。ヘルプ・お問い合わせで同じものを使う */
 export const SERVICE = 'videoshift';
@@ -29,21 +40,36 @@ export const contactUrl = (lang: Lang) => `https://it.hasethblog.com/${lang}/con
 /** 日本語はルート、英語は /en/ の下に置く */
 const base = (lang: Lang) => (lang === 'ja' ? '/' : `/${lang}/`);
 
-/** このサイトの中のパス */
-export const paths = {
+/**
+ * サイトの中のパス(サブパスを含まない。'/help/' など)。ページを書き出す場所と、SITE_URL に続けて URL を作るときに使う。
+ * リンクの href には使わない(サブパスが付かない)。href は下の paths
+ */
+export const routePaths = {
 	home: (lang: Lang) => base(lang),
 	help: (lang: Lang) => `${base(lang)}help/`,
 	/** ヘルプの1記事 */
-	article: (lang: Lang, category: string, article: string) => `${paths.help(lang)}${category}/${article}/`,
+	article: (lang: Lang, category: string, article: string) => `${base(lang)}help/${category}/${article}/`,
 	privacy: (lang: Lang) => `${base(lang)}privacy/`,
 	terms: (lang: Lang) => `${base(lang)}terms/`,
+};
+
+/** サブパスを付けて、リンクの href にする */
+const href = (path: string) => BASE.replace(/\/$/, '') + path;
+
+/** このサイトの中のリンク先(サブパス付き)。部品に '/help/' と直接書かない */
+export const paths = {
+	home: (lang: Lang) => href(routePaths.home(lang)),
+	help: (lang: Lang) => href(routePaths.help(lang)),
+	article: (lang: Lang, category: string, article: string) => href(routePaths.article(lang, category, article)),
+	privacy: (lang: Lang) => href(routePaths.privacy(lang)),
+	terms: (lang: Lang) => href(routePaths.terms(lang)),
 };
 
 /** 本番の haseth-api。ビルド時はここから読む */
 export const API_URL = 'https://api.hasethblog.com';
 
 /**
- * ヘルプを読む haseth-api(プライバシーポリシーと利用規約はこのサイトの docs/ に持つ)。
+ * ヘルプと固定ページ(プライバシーポリシー・利用規約)を読む haseth-api。
  * 手元(localhost や LAN の IP)で開いたときは、同じホストで動かしているローカルの API(:8091)を読む
  */
 export const helpApiBase = (hostname: string) => {

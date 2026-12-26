@@ -56,6 +56,6 @@
 
 ## お問い合わせ
 
-本規約についてのお問い合わせは、[お問い合わせフォーム](https://it.hasethblog.com/ja/contact?topic=videoshift)からお送りください。情報の取り扱いについては、[プライバシーポリシー](/privacy/)をご覧ください。
+本規約についてのお問い合わせは、[お問い合わせフォーム](https://it.hasethblog.com/ja/contact?topic=videoshift)からお送りください。情報の取り扱いについては、[プライバシーポリシー](https://hasecom.github.io/video-shift-site/privacy/)をご覧ください。
 
 制定日: 2026年12月26日

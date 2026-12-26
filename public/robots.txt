@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://videoshift.hasethblog.com/sitemap.xml
+Sitemap: https://hasecom.github.io/video-shift-site/sitemap.xml
