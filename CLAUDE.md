@@ -48,7 +48,7 @@ docs/                プライバシーポリシーと利用規約の本文、CM
 - **ページを足す**: `routes.ts` に足し、`App.tsx` の `PAGES` と `i18n/types.ts` の `meta` を足す
 - **「できること」の絵**(`FeatureArt.tsx`)は、アプリの画面を HTML と CSS で描いた見本。アプリの見た目・文言を変えたら合わせる。絵の中の文字は `features.art`(英語はアプリの英語の文言と同じにする)
 - **App Store 用の画像**を置くと「画面」の欄が出る。手順は下の「公開」
-- **App Store のバッジ**: アプリを公開したら `site.ts` の `APP_STORE_ID` を入れる。null のあいだは「App Store で近日公開」(リンクなし)。バッジは Apple の配布物そのまま(`public/assets/app-store-{ja,en}.svg`)。色や形を変えない
+- **App Store のバッジ**: `site.ts` の `APP_STORE_ID` へリンクする(2026-12-27 公開)。null にすると「App Store で近日公開」(リンクなし)。バッジは Apple の配布物そのまま(`public/assets/app-store-{ja,en}.svg`)。色や形を変えない
 - **お問い合わせ**はこのサイトに置かず、it.hasethblog.com のフォームへリンクする(`site.ts` の `contactUrl`)
 - **ヘルプ**の記事は haseth-api で持ち、CMS「アプリのヘルプ」(アプリ: Video Shift = サービス `videoshift`)か MCP(`*_app_help_*`)で直す。サイトのコードは変えない
   - 公開 API: `GET https://api.hasethblog.com/api/public/app-help/videoshift?lang_code=ja|en`
@@ -83,6 +83,5 @@ npm test           # vitest(Markdown・検索・ページと <head>)
 - `main` に入ると GitHub Actions(`.github/workflows/deploy.yml`)がビルドして Pages に出す。PR ではビルドとテストだけ
 - 作業は `main` からブランチを切って PR を出す
 - App Store Connect に入れる URL: プライバシーポリシー `…/video-shift-site/privacy/`(英語は `/en/privacy/`)、サポート `…/help/`、マーケティングはトップ
-- アプリを公開したら `src/site.ts` の `APP_STORE_ID` を入れる(「App Store で近日公開」がバッジに変わる)
 - App Store 用の画像を出すとき: 720 幅の WebP を `public/assets/store/{ja,en}/01.webp…` に置き、`STORE_SHOT_COUNT` を枚数に、`gallery.captions` を同じ数にする
 - CMS(haseth-api-cms)の「アプリのヘルプ」に Video Shift の選択肢が出るまでは、ヘルプは `docs/videoshift-help.json` の原稿が出る

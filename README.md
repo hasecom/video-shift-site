@@ -4,6 +4,8 @@
 
 🌐 **https://hasecom.github.io/video-shift-site/** ([English](https://hasecom.github.io/video-shift-site/en/))
 
+📱 **[App Store でダウンロード](https://apps.apple.com/jp/app/id6852315398)** ([English](https://apps.apple.com/app/id6852315398))
+
 このリポジトリは、その紹介サイトです。
 
 ## Video Shift でできること

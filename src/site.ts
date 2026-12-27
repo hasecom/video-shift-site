@@ -20,8 +20,8 @@ export const asset = (path: string) => `${BASE}assets/${path}`;
 /** haseth-api(CMS)でこのアプリを指す名前。ヘルプ・お問い合わせで同じものを使う */
 export const SERVICE = 'videoshift';
 
-/** App Store の ID(`id` から始まる)。公開するまでは null で、バッジの代わりに「近日公開」が出る */
-const APP_STORE_ID: string | null = null;
+/** App Store の ID(`id` から始まる)。null にすると、バッジの代わりに「近日公開」が出る */
+const APP_STORE_ID: string | null = 'id6852315398';
 
 /** 日本語は日本のストア、英語は国を付けず、見る人の国のストアを開く。公開前は null */
 export const appStoreUrl = (lang: Lang) => (APP_STORE_ID === null
